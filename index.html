@@ -10688,7 +10688,7 @@ const staffingPayload = async empleados => {
 const RVP_PLAN_URL = STAFFING_URL + "/api/plan";
 const RVP_ACIERTO = 10; // puntos: el plan «acierta» si lo real queda a menos de 10 puntos de lo planificado
 const RVP_EQUIPOS = {
-  "S&C": ["S&C (Servicios)", "#6366f1"],
+  "S&H": ["S&H (Servicios)", "#6366f1"],
   "IP": ["Industria de Procesos", "#0ea5e9"],
   "Manufacturing": ["Manufacturing", "#10b981"],
   "Basis": ["Basis", "#f59e0b"],
@@ -10697,7 +10697,7 @@ const RVP_EQUIPOS = {
 };
 const rvpEquipo = sector => {
   const s = cargaNorm(sector).replace(/\s+/g, " ");
-  return s.includes("MANUFACTUR") ? "Manufacturing" : s.includes("INDUSTRIA") ? "IP" : s.includes("SERVICIO") ? "S&C" : s.includes("BASIS") ? "Basis" : s.includes("ESTRUCTURA") || s === "SAPHIA" ? "Estructura" : "";
+  return s.includes("MANUFACTUR") ? "Manufacturing" : s.includes("INDUSTRIA") ? "IP" : s.includes("SERVICIO") ? "S&H" : s.includes("BASIS") ? "Basis" : s.includes("ESTRUCTURA") || s === "SAPHIA" ? "Estructura" : "";
 };
 const rvpTok = s => cargaTokens(s).sort().join(" ");
 // Persona (texto) → empleado de Gestión de empleados (activo o archivado), por las palabras del nombre (mismo criterio que Gestión de carga)
